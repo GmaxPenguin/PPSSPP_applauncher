@@ -29,7 +29,7 @@ The firmware belongs to Sony and is not included in this repo. Check that **Laun
 
 This makes the XMB's Music, Photo and Video columns show your own folders.
 
-- ls ~/.var/app/org.ppsspp.PPSSPP/config/ppsspp/    # you should see PSP
+- ls ~/.var/app/org.ppsspp.PPSSPP/config/ppsspp/              # you should see PSP
 
 
 Let PPSSPP read your folders (read-only):
@@ -66,10 +66,7 @@ This adds every app from your GNOME app drawer to the XMB's Games list. **With o
 
 List the available app names (the part before `.desktop` is the ID):
 
-- ls /usr/share/applications /var/lib/snapd/desktop/applications \
-   /var/lib/flatpak/exports/share/applications \
-   ~/.local/share/flatpak/exports/share/applications 2>/dev/null | grep .desktop | sort | less
-
+- ls /usr/share/applications /var/lib/snapd/desktop/applications /var/lib/flatpak/exports/share/applications ~/.local/share/flatpak/exports/share/applications 2>/dev/null | grep .desktop | sort | less
 
 Build a custom list:
 
