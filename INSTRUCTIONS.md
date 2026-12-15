@@ -4,16 +4,17 @@ Tested on Ubuntu 26.04 (GNOME) with the Flatpak version of PPSSPP 2.0.
 
 ## 1. Install the dependencies
 
-- sudo apt install libgtk-3-bin python3-pil
-
+```
+sudo apt install libgtk-3-bin python3-pil
+```
 
 - `libgtk-3-bin` provides `gtk-launch`, which is what actually opens your apps.
 - `python3-pil` is used to make the app icons. Without it everything still works, but the apps get blank icons.
 
 ## 2. Install PPSSPP (2.0 or newer)
-
-- flatpak install flathub org.ppsspp.PPSSPP
-
+```
+flatpak install flathub org.ppsspp.PPSSPP
+```
 
 Run PPSSPP once so it creates its folders, then close it.
 
@@ -29,21 +30,32 @@ The firmware belongs to Sony and is not included in this repo. Check that **Laun
 
 This makes the XMB's Music, Photo and Video columns show your own folders.
 
-- ls ~/.var/app/org.ppsspp.PPSSPP/config/ppsspp/              # you should see PSP
+```
+ls ~/.var/app/org.ppsspp.PPSSPP/config/ppsspp/              
+```
+you should see PSP
 
 
 Let PPSSPP read your folders (read-only):
 
-- flatpak override --user --filesystem=xdg-pictures:ro --filesystem=xdg-music:ro --filesystem=xdg-videos:ro org.ppsspp.PPSSPP
-
+```
+flatpak override --user --filesystem=xdg-pictures:ro --filesystem=xdg-music:ro --filesystem=xdg-videos:ro org.ppsspp.PPSSPP
+```
 
 Create the links:
 
-- cd ~/.var/app/org.ppsspp.PPSSPP/config/ppsspp/
-- ln -s ~/Pictures PICTURE
-- ln -s ~/Music MUSIC
-- ln -s ~/Videos VIDEO
-
+```
+cd ~/.var/app/org.ppsspp.PPSSPP/config/ppsspp/
+```
+```
+ln -s ~/Pictures PICTURE
+```
+```
+ln -s ~/Music MUSIC
+```
+```
+ln -s ~/Videos VIDEO
+```
 
 If `PICTURE`, `MUSIC` or `VIDEO` already exist as real folders, remove them first with `rmdir` (they must be empty), otherwise `ln -s` puts the link inside the folder instead.
 
@@ -55,10 +67,15 @@ What to expect:
 
 ## 5. Install the app launcher
 
-- unzip -o ~/Downloads/xmb-launcher.zip -d ~
-- cd ~/xmb-launcher
-- python3 gen_apps.py
-
+```
+unzip -o ~/Downloads/xmb-launcher.zip -d ~
+```
+```
+cd ~/xmb-launcher
+```
+```
+python3 gen_apps.py
+```
 
 This adds every app from your GNOME app drawer to the XMB's Games list. **With over 100 apps the Games list can take a long time to open**, so you will probably want a shorter list (next section).
 
@@ -66,17 +83,23 @@ This adds every app from your GNOME app drawer to the XMB's Games list. **With o
 
 List the available app names (the part before `.desktop` is the ID):
 
-- ls /usr/share/applications /var/lib/snapd/desktop/applications /var/lib/flatpak/exports/share/applications ~/.local/share/flatpak/exports/share/applications 2>/dev/null | grep .desktop | sort | less
+
+```
+ls /usr/share/applications /var/lib/snapd/desktop/applications /var/lib/flatpak/exports/share/applications ~/.local/share/flatpak/exports/share/applications 2>/dev/null | grep .desktop | sort | less
+```
 
 Build a custom list:
 
-- python3 gen_apps.py --only appid1,appid2,appid3
-
+```
+python3 gen_apps.py --only appid1,appid2,appid3
+```
 
 - Add `--favorites` to also include the apps pinned in your GNOME dock:
 
-Eg: python3 gen_apps.py --favorites --only chromium-browser,org.gnome.Nautilus,audacity,org.gnome.Ptyxis,org.gnome.Settings,steam,net.lutris.Lutris,org.vinegarhq.Sober,cc.arduino.IDE2
-
+Eg: 
+```
+python3 gen_apps.py --favorites --only chromium-browser,org.gnome.Nautilus,audacity,org.gnome.Ptyxis,org.gnome.Settings,steam,net.lutris.Lutris,org.vinegarhq.Sober,cc.arduino.IDE2
+```
 
 - Separate IDs with commas and no spaces. Keep the capital letters exactly as they appear.
 - Each run rebuilds the list from scratch. Apps keep the same folder number between runs.
@@ -84,9 +107,12 @@ Eg: python3 gen_apps.py --favorites --only chromium-browser,org.gnome.Nautilus,a
 
 ## 7. Start PPSSPP with the launcher
 
-- cd ~/xmb-launcher
-- ./run.sh
-
+```
+cd ~/xmb-launcher
+```
+```
+./run.sh
+```
 
 Always start PPSSPP with `./run.sh`. It starts a small watcher and turns on the logging that the launcher uses. If you open PPSSPP from the app menu instead, picking an app in the XMB won't open anything.
 
