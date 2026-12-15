@@ -44,11 +44,12 @@ Planned and ongoing work includes:
 ## Requirements
 
 - PPSSPP- From flatpak
-- Linux – Host operating system. Currently testing on Ubuntu 26.04, other distros may be available in the future
+- Linux – Ubuntu 26.04 supported, you may try on other distros.
 - Python 3.xx
 
 ## Installation
 Refer to INSTRUCTIONS.md for installation instructions
+INSTRUCTIONS.md and xmb-launcher.zip can be found in releases.
 
 ## Please note
 -Performance may vary according to the device and graphical settings used in ppsspp
