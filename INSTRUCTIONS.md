@@ -10,8 +10,6 @@
 
 - flatpak override --user --filesystem=xdg-pictures:ro --filesystem=xdg-music:ro --filesystem=xdg-videos:ro org.ppsspp.PPSSPP   #makes the pictures,music and video folders of the user read only for ppsspp
 
-# execute the following as a single block
-
 - cd ~/.var/app/org.ppsspp.PPSSPP/config/ppsspp/
 - ln -s ~/Pictures PICTURE
 - ln -s ~/Music MUSIC
