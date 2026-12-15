@@ -48,11 +48,12 @@ Planned and ongoing work includes:
 - Python 3.xx
 
 ## Installation
--Refer to INSTRUCTIONS.md for installation instructions
--INSTRUCTIONS.md and xmb-launcher.zip can be found in releases.
+
+- Refer to INSTRUCTIONS.md for installation instructions
+- INSTRUCTIONS.md and xmb-launcher.zip can be found in releases.
 
 ## Please note
--Performance may vary according to the device and graphical settings used in ppsspp
+- Performance may vary according to the device and graphical settings used in ppsspp
 
 **Status:** Work in Progress  
 **Platform:** Linux  
