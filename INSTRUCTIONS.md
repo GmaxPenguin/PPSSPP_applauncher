@@ -1,3 +1,8 @@
+##DOWNLOAD PPSSPP##
+flatpak install flathub org.ppsspp.PPSSPP
+
+then run PPSSPP once to create all necessary folders
+
 ##CREATE SYMLINK##
 These commands are for PPSSPP Version 2.0 downloaded via flatpak
 
