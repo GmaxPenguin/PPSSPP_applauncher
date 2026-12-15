@@ -53,6 +53,7 @@ Planned and ongoing work includes:
 
 - Follow [INSTRUCTIONS.md](INSTRUCTIONS.md).
 - The scripts are in [xmb-launcher.zip](xmb-launcher.zip).
+- scripts and instructions also in releases tab
 
 ## Please note
 - Performance may vary according to the device and graphical settings used in ppsspp
